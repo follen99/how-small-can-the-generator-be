@@ -2,6 +2,8 @@
 
 # How Small Can the Generator Be? — replication package
 
+[![DOI](https://zenodo.org/badge/github/1470434056.svg)](https://doi.org/10.5281/zenodo.25018025)
+
 Replication package of the paper *How Small Can the Generator Be? An Empirical Study of Small
 Language Models in Local Retrieval-Augmented Generation* (G. Ranauro, D. A. Tamburri, University
 of Sannio; under review at IEEE Transactions on Knowledge and Data Engineering).
@@ -291,5 +293,13 @@ information it contains, is published here with the author's consent.
 
 ## How to cite
 
-Cite the paper (reference to be completed on acceptance) and this package through its DOI;
-the metadata are in [`CITATION.cff`](CITATION.cff).
+Cite the paper (reference to be completed on acceptance) and this package, archived on Zenodo:
+
+- all versions, always resolving to the latest:
+  [10.5281/zenodo.25018025](https://doi.org/10.5281/zenodo.25018025);
+- version 1.0.1, the one described in the paper:
+  [10.5281/zenodo.25018100](https://doi.org/10.5281/zenodo.25018100).
+
+Version 1.0.0 (10.5281/zenodo.25018026) is an earlier snapshot without the knowledge-base
+sources, the re-judgement script and the replication guide; use 1.0.1 or later. The metadata
+are in [`CITATION.cff`](CITATION.cff).
