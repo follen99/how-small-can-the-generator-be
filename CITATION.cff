@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use this replication package, please cite it and the paper it accompanies."
+type: dataset
+title: "How Small Can the Generator Be? Replication package"
+abstract: >-
+  Replication package of an empirical study of small language models as generators in local
+  retrieval-augmented generation: golden datasets, 1,400 judged answers with the retrieved
+  chunks, prompts, configuration, corpora, knowledge-base sources, and scripts that recompute
+  every result of the paper and re-run its LLM judge.
+authors:
+  - family-names: Ranauro
+    given-names: Giuliano
+    affiliation: University of Sannio
+  - family-names: Tamburri
+    given-names: Damian A.
+    affiliation: University of Sannio
+version: "1.0.0"
+license: CC-BY-SA-4.0
+repository-code: "https://github.com/follen99/how-small-can-the-generator-be"
+keywords:
+  - retrieval-augmented generation
+  - small language models
+  - LLM-as-a-judge
+  - replication package
+preferred-citation:
+  type: article
+  title: "How Small Can the Generator Be? An Empirical Study of Small Language Models in Local Retrieval-Augmented Generation"
+  authors:
+    - family-names: Ranauro
+      given-names: Giuliano
+      affiliation: University of Sannio
+    - family-names: Tamburri
+      given-names: Damian A.
+      affiliation: University of Sannio
+  journal: "IEEE Transactions on Knowledge and Data Engineering"
+  notes: "Under review."

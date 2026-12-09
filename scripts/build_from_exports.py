@@ -9,7 +9,7 @@ generator), each with `run_metadata` and 100 `results`. The script writes, for e
 
   data/golden/<corpus>.jsonl    the golden dataset: id, category, question, reference answer
   data/answers/<corpus>.jsonl   one record per (generator, question): answer, latency, tokens,
-                                retrieved contexts with scores, judge scores
+                                retrieved contexts (text, score, title, url), judge scores
   data/runs.csv                 one row per run: generator, timestamp, embedding, top-k, judge,
                                 hardware
 
@@ -78,8 +78,12 @@ def build(corpus, export_path, runs_rows):
                 "latency_sec": r.get("latency_sec"),
                 "output_tokens": r.get("output_token_count"),
                 "retrieved_contexts": [
-                    {"text": t, "score": s}
-                    for t, s in zip(texts, (r.get("retrieval_scores") or []) + [None] * len(texts))
+                    {"text": t, "score": s,
+                     "title": c.get("title", "") if isinstance(c, dict) else "",
+                     "url": c.get("url", "") if isinstance(c, dict) else ""}
+                    for t, s, c in zip(texts,
+                                       (r.get("retrieval_scores") or []) + [None] * len(texts),
+                                       ctx)
                 ],
                 "judge": {"model": ev.get("model", "").removeprefix("models/"),
                           **{m: ev.get(m) for m in METRICS}},

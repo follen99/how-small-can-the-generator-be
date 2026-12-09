@@ -5,10 +5,11 @@ in `data/runs.csv`.
 
 | Item | Value |
 |---|---|
+| Knowledge base | the complete content of each site, as hand-written Markdown (`corpora/*/knowledge_base/`), **plus** the crawler's output on the served site; the two overlap, so the index holds duplicate content (details and shares in `corpora/*/knowledge_base/README.md`) |
 | Chunking | semantic (Markdown hierarchy), 1,500 tokens |
 | Embedding | `qwen3-embedding:0.6b` (Q8_0) |
-| Vector store | Qdrant, local container |
-| Retrieval | hybrid (dense + sparse BM25), top-K = 4, similarity threshold 0.25 |
+| Vector store | Qdrant in local embedded mode (`QdrantClient(path=...)`, on disk under `rag_pipeline/data/vectorstore`), no server |
+| Retrieval | hybrid (dense + sparse BM25), 8 candidates (`RAG_TOP_K`), the best 4 above similarity 0.25 passed to the generator (`RAG_MAX_CTX_CHUNKS`, `RAG_SCORE_THRESHOLD`) |
 | Generator call | same system prompt for every model (`prompts/`); **with conversation history**: see below |
 | Judge | `gemini-3.1-flash-lite-preview`, single-answer grading against the reference answer, temperature 0.2 |
 | Runtime | Ollama v0.20.7 |

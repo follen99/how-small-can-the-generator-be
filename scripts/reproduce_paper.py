@@ -105,6 +105,40 @@ PAPER_RETRIEVAL_MEAN = {"C1": 56.92, "C2": 55.60}      # every run but the excep
 PAPER_RETRIEVAL_EXCEPTION = ("C1", "gemma4-uncensored", 54.21, 31, 16, 1)  # mean, diff, reord, 3-chunk
 PAPER_SKIPPED = {"C1": 0, "C2": 5}
 PAPER_BANDS = {"C1": 5.0, "C2": 8.6}                    # empty quality corridor (Fig. 1)
+# Section "Retrieval Control": questions whose four chunks hold two copies of the same page,
+# and mean number of distinct pages among the four chunks
+PAPER_DUPLICATES = {"C1": (98, 1.9), "C2": (97, 2.5)}
+
+# Page of a retrieved chunk. A chunk with a URL comes from the crawler: its page is the URL
+# path (for C1, the project's name). A chunk without a URL comes from a hand-written source in
+# corpora/*/knowledge_base/: on C2 the chunk id starts with the file name, on C1 the title is
+# the file's first heading.
+from urllib.parse import urlparse  # noqa: E402
+KB_PAGE = {
+    "C2": {"api.md": "/tech/api", "blog.md": "/resources/blog", "careers.md": "/company/careers",
+           "case-studies.md": "/case-studies", "index.md": "/", "pricing.md": "/pricing",
+           "stack.md": "/tech/stack", "webinars.md": "/resources/webinars"},
+    "C1": {"DeepBase": "deepbase", "Documentazione Approfondita: RAG Pipeline": "rag-chatbot-pipeline",
+           "KeepAlive": "keepalive", "OpenAndEat": "vending-locator", "📚 Appunti": "appunti",
+           "🤖 FollyVintedBot": "vinted-bot", "🧠 Allen Paradise": "allen-paradise"},
+}
+
+
+def page_of(corpus, chunk):
+    """(page, origin) of a retrieved chunk; origin is 'crawler' or 'source'."""
+    if chunk.get("url"):
+        path = urlparse(chunk["url"]).path or "/"
+        if corpus == "C1" and "/projects/" in path:
+            path = path.rsplit("/", 1)[-1]
+        return path, "crawler"
+    title = chunk.get("title", "")
+    if corpus == "C2":
+        name = title.split("__")[0]
+        return KB_PAGE["C2"].get(name, name), "source"
+    for prefix, page in KB_PAGE["C1"].items():
+        if title.startswith(prefix):
+            return page, "source"
+    return title, "source"
 PAPER_DELTA_C2_C1 = {"gemma4-uncensored": 6.1, "llama3.2:3b": 5.2, "phi3.5:3.8b": 4.9,
                      "gemma-4-31b-it": 0.2, "llama3.2:1b": -3.7}
 
@@ -261,6 +295,20 @@ def main():
             elif gen != "gemma-4-31b-it":
                 c.eq(f"{corpus} {gen} retrieval mean", m, PAPER_RETRIEVAL_MEAN[corpus], 2)
                 c.count(f"{corpus} {gen} questions with a different context", diff + reord, 0)
+
+        # --- Duplicate content in the index (Section "Retrieval Control")
+        twice, pages = 0, []
+        for r in g["gemma-4-31b-it"]:   # same context as every other run but the C1 exception
+            origins = defaultdict(set)
+            for ch in r["retrieved_contexts"]:
+                page, origin = page_of(corpus, ch)
+                origins[page].add(origin)
+            twice += any(len(o) == 2 for o in origins.values())
+            pages.append(len(origins))
+        say(f"\n== {corpus}: questions whose chunks hold two copies of a page {twice}, "
+            f"mean distinct pages {hu(mean(pages))}")
+        c.count(f"{corpus} questions with two copies of a page", twice, PAPER_DUPLICATES[corpus][0])
+        c.eq(f"{corpus} mean distinct pages per question", mean(pages), PAPER_DUPLICATES[corpus][1])
 
         # --- Single questions quoted in the text
         say(f"\n== {corpus}: questions quoted in the text")
