@@ -1,14 +1,15 @@
 Copyright (c) 2026 Giuliano Ranauro
 
 The data, prompts, corpora and documentation in this repository (everything except the
-`scripts/` folder) are licensed under the Creative Commons Attribution 4.0 International
-License (CC BY 4.0).
+`scripts/` folder) are licensed under the Creative Commons Attribution-ShareAlike 4.0
+International License (CC BY-SA 4.0).
 
-You are free to share and adapt the material for any purpose, even commercially, provided you
-give appropriate credit, provide a link to the license, and indicate if changes were made.
+You are free to share and adapt the material, provided you give appropriate credit, provide a
+link to the license, indicate if changes were made, and distribute your contributions under the
+same license as the original.
 
-Summary: https://creativecommons.org/licenses/by/4.0/
-Full legal code: https://creativecommons.org/licenses/by/4.0/legalcode
+Summary: https://creativecommons.org/licenses/by-sa/4.0/
+Full legal code: https://creativecommons.org/licenses/by-sa/4.0/legalcode
 
 The answers in `data/answers/` were produced by the language models listed in `config.md`;
 their use may also be subject to the terms of those models.

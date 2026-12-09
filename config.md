@@ -35,12 +35,18 @@ and was not measured.
 
 The runs were produced with the authors' tools
 [RAG-Maker](https://github.com/follen99/RAG-Maker) (builds the RAG system) and
-[RagTester](https://github.com/follen99/RagTester) (runs the benchmark and the judge).
+[RagTester](https://github.com/follen99/RagTester) (runs the benchmark and the judge), both
+released under the GNU AGPL v3.0. The versions used are marked by git tags; check them out with
+`git checkout <tag>`. The default branch of RAG-Maker is **not** the version used in the study.
 
-| Runs | Dates | RAG-Maker |
+| Runs | Dates | RAG-Maker tag (commit) |
 |---|---|---|
-| C2: `gemma-4-31b-it`, `qwen3.5:4b`, `qwen3.5:0.8b`, `gemma4-uncensored` | 2026-05-17/18 | at or after `84fe65f` |
-| C2: `llama3.2:1b`, `llama3.2:3b`, `phi3.5:3.8b`; all of C1 | 2026-07-23/27 | `21d9181` (branch `fix`) |
+| C2: `gemma-4-31b-it`, `qwen3.5:4b`, `qwen3.5:0.8b`, `gemma4-uncensored` | 2026-05-17/18 | `paper1-tkde-may` (`84fe65f`; the exact commit was not recorded: the runs used this one or a later one) |
+| C2: `llama3.2:1b`, `llama3.2:3b`, `phi3.5:3.8b`; all of C1 | 2026-07-23/27 | `paper1-tkde` (`21d9181`) |
+
+RagTester: tag `paper1-tkde` (`64aebf7`). The judge prompt (`_EVAL_PROMPT` in
+`app/services/evaluator.py`) is identical in every commit from `de2b545` (2026-05-12) onwards,
+so it is the same for all the runs above.
 
 On C1, the `gemma4-uncensored` run was executed at a different time from the others and
 received different chunks on 31 of the 100 questions (same chunks in a different order on 16

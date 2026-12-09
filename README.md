@@ -24,7 +24,7 @@ answer is to abstain.
 | `corpora/c1_portfolio/` | pointer to the first corpus (a public portfolio site), with the exact commit used |
 | `corpora/c2_synthetic_site/` | the second corpus: a synthetic site about a fictional company |
 | `scripts/build_from_exports.py` | rebuilds `data/` from the benchmark tool's exports |
-| `LICENSE-DATA`, `LICENSE-CODE` | licenses (CC BY 4.0, MIT) |
+| `LICENSE-DATA`, `LICENSE-CODE` | licenses (CC BY-SA 4.0, GNU AGPL v3.0) |
 
 All questions, reference answers and generated answers are in Italian.
 
@@ -62,8 +62,10 @@ library only and prints counts and consistency checks, not content.
 
 ## License
 
-- Data, prompts, corpora and documentation: [CC BY 4.0](LICENSE-DATA).
-- Code in `scripts/`: [MIT](LICENSE-CODE).
+- Data, prompts, corpora and documentation: [CC BY-SA 4.0](LICENSE-DATA).
+- Code in `scripts/`: [GNU AGPL v3.0](LICENSE-CODE).
+- The tools used to run the study, RAG-Maker and RagTester, are released under the GNU AGPL v3.0
+  as well (see `config.md` for repositories and versions).
 
 The C1 corpus is the first author's public portfolio site; its content, including the personal
 information it contains, is published here with the author's consent.
