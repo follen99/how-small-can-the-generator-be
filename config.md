@@ -9,15 +9,26 @@ in `data/runs.csv`.
 | Embedding | `qwen3-embedding:0.6b` (Q8_0) |
 | Vector store | Qdrant, local container |
 | Retrieval | hybrid (dense + sparse BM25), top-K = 4, similarity threshold 0.25 |
-| Generator call | stateless, same system prompt for every model (`prompts/`) |
+| Generator call | same system prompt for every model (`prompts/`); **with conversation history**: see below |
 | Judge | `gemini-3.1-flash-lite-preview`, single-answer grading against the reference answer, temperature 0.2 |
 | Runtime | Ollama v0.20.7 |
 | Hardware | AMD Ryzen 7 4800H, RTX 2060 Mobile 6 GiB, 16 GB DDR4, Pop!_OS 22.04 LTS |
 | Generation temperature | 0.6 (`RAG_TEMPERATURE`, a constant in RAG-Maker's `rag_pipeline/config.py`; the benchmark tool does not override it) |
-| Context window | 8,192 tokens for the local generators (`CTX_WINDOW` default; enough for four 1,500-token chunks) |
+| Context window | 8,192 tokens for the local generators (`CTX_WINDOW` default); the four 1,500-token chunks take at most 6,000 |
 
 Each configuration was run once: at temperature 0.6, sampling variability is not negligible
 and was not measured.
+
+**Conversation history.** The generator calls were not independent. RagTester sent each
+question to RAG-Maker's `/api/chat` endpoint without a session id (the raw responses in the
+exports all have the `answer`/`sources` format of that endpoint), so RAG-Maker used its
+`"default"` session, whose history keeps the last three question–answer exchanges
+(`RAG_MAX_HISTORY_TURNS = 3`, a constant in `rag_pipeline/config.py`). From the fourth question
+of a run on, the prompt therefore also contained the three previous questions and the
+generator's own answers to them; retrieval used the current question only. The history starts
+empty at the beginning of each run (switching the generator from RAG-Maker's interface restarts
+the chatbot) and works identically for all generators. The effect of the history on the answers
+was not measured. RAG-Maker's `/v1/chat/completions` endpoint is stateless and would remove it.
 
 ## Generators
 
