@@ -1,6 +1,6 @@
 <!-- DA COMPLETARE: riferimento bibliografico e DOI del paper una volta accettato. -->
 
-# How Small Can the Generator Be? — replication package
+# How Small Can I Fit? — replication package
 
 [![DOI](https://zenodo.org/badge/github/1470434056.svg)](https://doi.org/10.5281/zenodo.25018025)
 

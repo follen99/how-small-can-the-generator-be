@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this replication package, please cite it and the paper it accompanies."
 type: dataset
-title: "How Small Can the Generator Be? Replication package"
+title: "How Small Can I Fit? Replication package"
 abstract: >-
   Replication package of an empirical study of small language models as generators in local
   retrieval-augmented generation: golden datasets, 1,400 judged answers with the retrieved
