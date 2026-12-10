@@ -297,8 +297,8 @@ Cite the paper (reference to be completed on acceptance) and this package, archi
 
 - all versions, always resolving to the latest:
   [10.5281/zenodo.25018025](https://doi.org/10.5281/zenodo.25018025);
-- version 1.0.2 is the one described in the paper (its own DOI is listed on the Zenodo page
-  reached through the DOI above).
+- version 1.0.2, the one described in the paper:
+  [10.5281/zenodo.25045116](https://doi.org/10.5281/zenodo.25045116).
 
 Earlier versions: 1.0.0 (10.5281/zenodo.25018026) lacks the knowledge-base sources, the
 re-judgement script and the replication guide; 1.0.1 (10.5281/zenodo.25018100) lacks the

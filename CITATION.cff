@@ -20,6 +20,9 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.25018025"
     description: "Concept DOI: all versions, resolves to the latest"
+  - type: doi
+    value: "10.5281/zenodo.25045116"
+    description: "Version 1.0.2, described in the paper"
 license: CC-BY-SA-4.0
 repository-code: "https://github.com/follen99/how-small-can-the-generator-be"
 keywords:
