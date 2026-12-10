@@ -108,6 +108,9 @@ PAPER_BANDS = {"C1": 5.0, "C2": 8.6}                    # empty quality corridor
 # Section "Retrieval Control": questions whose four chunks hold two copies of the same page,
 # and mean number of distinct pages among the four chunks
 PAPER_DUPLICATES = {"C1": (98, 1.9), "C2": (97, 2.5)}
+# Limitation "Conversation history": llama3.2:1b, answerable questions whose previous question
+# (in run order, i.e. by id) has the same category: % refusals after a refusal, after an answer
+PAPER_REFUSAL_AFTER = {"C1": (78, 29), "C2": (62, 33)}
 
 # Page of a retrieved chunk. A chunk with a URL comes from the crawler: its page is the URL
 # path (for C1, the project's name). A chunk without a URL comes from a hand-written source in
@@ -309,6 +312,19 @@ def main():
             f"mean distinct pages {hu(mean(pages))}")
         c.count(f"{corpus} questions with two copies of a page", twice, PAPER_DUPLICATES[corpus][0])
         c.eq(f"{corpus} mean distinct pages per question", mean(pages), PAPER_DUPLICATES[corpus][1])
+
+        # --- Refusal after refusal (limitation "Conversation history")
+        rs = sorted(g["llama3.2:1b"], key=lambda r: int(r["id"]))
+        after = {True: [], False: []}
+        for prev, cur in zip(rs, rs[1:]):
+            if cur["category"] != "negation" and cur["category"] == prev["category"]:
+                after[prev["abstains"]].append(cur["abstains"])
+        pct = {k: 100 * sum(v) / len(v) for k, v in after.items()}
+        say(f"\n== {corpus}: llama3.2:1b refuses after a refusal {sum(after[True])}/{len(after[True])} "
+            f"({hu(pct[True], 0)}%), after an answer {sum(after[False])}/{len(after[False])} "
+            f"({hu(pct[False], 0)}%)")
+        c.eq(f"{corpus} llama3.2:1b refusals after a refusal (%)", pct[True], PAPER_REFUSAL_AFTER[corpus][0], 0)
+        c.eq(f"{corpus} llama3.2:1b refusals after an answer (%)", pct[False], PAPER_REFUSAL_AFTER[corpus][1], 0)
 
         # --- Single questions quoted in the text
         say(f"\n== {corpus}: questions quoted in the text")

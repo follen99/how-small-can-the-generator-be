@@ -23,7 +23,7 @@ It supports three levels of replication.
 
 | Level | What it repeats | What you need | What it guarantees |
 |---|---|---|---|
-| **L1 — reanalysis** | every table, figure and number of the paper, from the published answers | Python 3.9+, nothing else | exact: `276/276 checks passed` |
+| **L1 — reanalysis** | every table, figure and number of the paper, from the published answers | Python 3.9+, nothing else | exact: `280/280 checks passed` |
 | **L2 — re-judgement** | the LLM judge on the published answers | Python 3.9+, a Google AI Studio API key | the same prompts, byte for byte; scores close to the published ones, not identical (the judge samples at temperature 0.2) |
 | **L3 — full replication** | the whole experiment: index, 14 runs, judgement | the two tools at the tagged versions, Ollama, a 6 GiB GPU, a Google API key | results within a few points of the paper's (one run per configuration at temperature 0.6; see *Known limitations*) |
 
@@ -36,7 +36,7 @@ python scripts/reproduce_paper.py            # tables, then the check summary
 python scripts/reproduce_paper.py --quiet    # only the check summary
 ```
 
-Expected output, last line: `276/276 checks passed` (exit status 0). The script reads
+Expected output, last line: `280/280 checks passed` (exit status 0). The script reads
 `data/answers/*.jsonl` and recomputes, for each corpus and generator, the four judge metrics,
 the mean quality, latency, throughput and efficiency, the quality per question category, the
 abstentions, the empty quality corridor of Fig. 1, the constancy of retrieval, the duplicate
