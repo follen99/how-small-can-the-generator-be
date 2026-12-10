@@ -32,7 +32,7 @@ keywords:
   - replication package
 preferred-citation:
   type: article
-  title: "How Small Can the Generator Be? An Empirical Study of Small Language Models in Local Retrieval-Augmented Generation"
+  title: "How Small Can I Fit? A Study of Small Language Models in Local Retrieval-Augmented Generation"
   authors:
     - family-names: Ranauro
       given-names: Giuliano

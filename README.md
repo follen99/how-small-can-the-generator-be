@@ -4,8 +4,8 @@
 
 [![DOI](https://zenodo.org/badge/github/1470434056.svg)](https://doi.org/10.5281/zenodo.25018025)
 
-Replication package of the paper *How Small Can the Generator Be? An Empirical Study of Small
-Language Models in Local Retrieval-Augmented Generation* (G. Ranauro, D. A. Tamburri, University
+Replication package of the paper *How Small Can I Fit? A Study of Small Language Models in Local
+Retrieval-Augmented Generation* (G. Ranauro, D. A. Tamburri, University
 of Sannio; under review at IEEE Transactions on Knowledge and Data Engineering).
 
 The study holds a RAG pipeline constant (retrieval, prompt, golden dataset and judge) and varies
